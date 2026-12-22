@@ -8,20 +8,37 @@ void wc(int fd, char *filename)
   char buf[512];
   int word, character, len, inword;
 
-  word = character = len = inword = 0;
+  word = bytes = len = inword = 0;
   int n;
 
   while ((n = read(fd, buf, sizeof(buf))) > 0)
   {
     for (int i = 0; i < n; i++)
     {
-      character++;
+      bytes++;
+
       if (buf[i] == '\n')
       {
         len++;
       }
+
+      if (strchr(" \t\n\r\v", buf[i]))
+      {
+        inword = 0;
+      }
+      else if (!inword)
+      {
+        word++;
+        inword = 1;
+      }
     }
   }
+  if (n < 0)
+  {
+    fprintf(2, "xwc: can't read %s\n", filename);
+    exit(1);
+  }
+  printf("%d %d %d %s\n", len, word, bytes, filename);
 }
 
 int main(int argc, char *argv[])
