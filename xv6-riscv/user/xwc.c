@@ -6,7 +6,7 @@
 void wc(int fd, char *filename)
 {
   char buf[512];
-  int word, character, len, inword;
+  int word, bytes, len, inword;
 
   word = bytes = len = inword = 0;
   int n;
